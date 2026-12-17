@@ -6,13 +6,13 @@ FROM ubuntu:26.04
 
 ENV COMPOSER_HOME=/.composer \
     # https://github.com/aws/aws-cli/tags 
-    AWSCLI_VERSION=2.42.0 \
+    AWSCLI_VERSION=2.44.2 \
     # apt-cache madison docker-ce
-    DOCKER_VERSION=5:29.10.0-1~ubuntu.26.04~resolute \
+    DOCKER_VERSION=5:29.10.2-1~ubuntu.26.04~resolute \
     # https://github.com/tianon/gosu/releases
     GOSU_VERSION=1.20 \
     # https://github.com/docker/compose/releases
-    DOCKER_COMPOSE_VERSION=5.8.0 \
+    DOCKER_COMPOSE_VERSION=5.8.1 \
     # https://github.com/google/go-containerregistry/releases
     GCRANE_VERSION=0.22.1 \
     # https://github.com/sigstore/cosign/releases
@@ -26,15 +26,15 @@ ENV COMPOSER_HOME=/.composer \
     # https://archive.apache.org/dist/maven/maven-3
     MAVEN_VERSIONS='3.6.0 3.6.3' \
     # https://github.com/nvm-sh/nvm/releases
-    NVM_VERSION=0.41.0 \
+    NVM_VERSION=0.42.0 \
     # https://www.npmjs.com/package/@salesforce/cli?activeTab=versions
-    SF_VERSION=2.159.7 \
+    SF_VERSION=2.162.7 \
     # https://www.npmjs.com/package/sfdmu?activeTab=versions
     SFDMU_VERSION=5.8.0 \
     # https://www.npmjs.com/package/@salesforce/plugin-code-analyzer?activeTab=versions
-    SFDX_CODE_ANALYZER_VERSION=5.16.0 \
+    SFDX_CODE_ANALYZER_VERSION=5.17.0 \
     # https://www.npmjs.com/package/@salesforce/plugin-community?activeTab=versions
-    SFDX_COMMUNITY_VERSION=4.0.27 \
+    SFDX_COMMUNITY_VERSION=4.0.34 \
     # https://www.npmjs.com/package/@salesforce/sfdx-scanner?activeTab=versions
     SFDX_SCANNER_VERSION=4.12.0 \
     # https://www.npmjs.com/package/sfdx-git-delta?activeTab=versions
@@ -42,15 +42,15 @@ ENV COMPOSER_HOME=/.composer \
     # https://github.com/mozilla/sops/releases
     SOPS_VERSION=3.13.3 \
 	# https://github.com/GoogleCloudPlatform/cloudsql-proxy/releases
-    SQLPROXY_VERSION=2.28.0 \
+    SQLPROXY_VERSION=2.28.3 \
     # https://github.com/hashicorp/terraform/releases
-    TERRAFORM_VERSION=1.17.2 \
+    TERRAFORM_VERSION=1.17.3 \
     # https://github.com/aquasecurity/trivy/releases
-    TRIVY_VERSION=0.76.2 \
+    TRIVY_VERSION=0.77.0 \
     # https://github.com/ovh/venom/releases
     VENOM_VERSION=1.4.0-beta.4 \
     # https://github.com/mikefarah/yq/releases
-    YQ_VERSION=4.54.3
+    YQ_VERSION=4.55.1
 ENV TZ=Australia/Melbourne \
     JDKVERSION=25 \
     JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64 \
