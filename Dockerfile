@@ -1,7 +1,7 @@
-# https://hub.docker.com/r/jenkins/inbound-agent/tags?ordering=last_updated&name=3396.
-FROM jenkins/inbound-agent:3396.ve02b_5cde31b_2-3-jdk25 AS jnlp
+# https://hub.docker.com/r/jenkins/inbound-agent/tags?ordering=last_updated&name=3398.
+FROM jenkins/inbound-agent:3398.v6017b_7079644-1-jdk25 AS jnlp
 # https://hub.docker.com/r/alpine/helm/tags?ordering=last_updated&name=4.3
-FROM alpine/helm:4.3.2 AS helm
+FROM alpine/helm:4.3.3 AS helm
 FROM ubuntu:26.04
 
 ENV COMPOSER_HOME=/.composer \
@@ -67,7 +67,7 @@ COPY --from=helm /usr/bin/helm /usr/local/bin/helm
 # https://github.com/jenkinsci/docker-agent/blob/master/debian/Dockerfile
 
 # https://repo.jenkins-ci.org/artifactory/public/org/jenkins-ci/main/remoting/
-ARG VERSION=3396.ve02b_5cde31b_2
+ARG VERSION=3398.v6017b_7079644
 ARG user=jenkins
 ARG group=jenkins
 ARG uid=1000
