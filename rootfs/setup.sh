@@ -117,7 +117,34 @@ echo -e '[compute]\ngce_metadata_read_timeout_sec = 30' >> /usr/lib/google-cloud
 #-------------------------------------------------------------------------
 # install gcrane ---------------------------------------------------------
 #-------------------------------------------------------------------------
-curl -fsSL https://github.com/google/go-containerregistry/releases/download/v${GCRANE_VERSION:?}/go-containerregistry_Linux_x86_64.tar.gz | tar -C /usr/local/bin -xvzf - gcrane 
+curl -fsSL https://github.com/google/go-containerregistry/releases/download/v${GCRANE_VERSION:?}/go-containerregistry_Linux_x86_64.tar.gz | tar -C /usr/local/bin -xvzf - gcrane
+
+
+
+#-------------------------------------------------------------------------
+# install cosign ---------------------------------------------------------
+#-------------------------------------------------------------------------
+# checked against the release's checksum list before it goes on the PATH
+cd /tmp
+curl -fsSLO https://github.com/sigstore/cosign/releases/download/v${COSIGN_VERSION:?}/cosign-linux-amd64
+curl -fsSLO https://github.com/sigstore/cosign/releases/download/v${COSIGN_VERSION:?}/cosign_checksums.txt
+grep ' cosign-linux-amd64$' cosign_checksums.txt | sha256sum -c -
+install -m 0755 cosign-linux-amd64 /usr/local/bin/cosign
+rm -f cosign-linux-amd64 cosign_checksums.txt
+cd -
+
+
+
+#-------------------------------------------------------------------------
+# install oras -----------------------------------------------------------
+#-------------------------------------------------------------------------
+cd /tmp
+curl -fsSLO https://github.com/oras-project/oras/releases/download/v${ORAS_VERSION:?}/oras_${ORAS_VERSION:?}_linux_amd64.tar.gz
+curl -fsSLO https://github.com/oras-project/oras/releases/download/v${ORAS_VERSION:?}/oras_${ORAS_VERSION:?}_checksums.txt
+grep " oras_${ORAS_VERSION:?}_linux_amd64.tar.gz$" oras_${ORAS_VERSION:?}_checksums.txt | sha256sum -c -
+tar -C /usr/local/bin -xzf oras_${ORAS_VERSION:?}_linux_amd64.tar.gz oras
+rm -f oras_${ORAS_VERSION:?}_linux_amd64.tar.gz oras_${ORAS_VERSION:?}_checksums.txt
+cd -
 
 
 

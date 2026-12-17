@@ -15,6 +15,10 @@ ENV COMPOSER_HOME=/.composer \
     DOCKER_COMPOSE_VERSION=5.8.0 \
     # https://github.com/google/go-containerregistry/releases
     GCRANE_VERSION=0.22.1 \
+    # https://github.com/sigstore/cosign/releases
+    COSIGN_VERSION=3.1.6 \
+    # https://github.com/oras-project/oras/releases
+    ORAS_VERSION=1.5.0 \
     # https://github.com/git-ecosystem/git-credential-manager/releases
     GCM_VERSION=3.0.2 \
     # https://github.com/Azure/kubelogin/releases
